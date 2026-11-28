@@ -57,10 +57,6 @@
             <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/admin}">Adminisztráció</a></li>
             <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/crud}">CRUD</a></li>
 
-            <!-- Vendég -->
-            <li sec:authorize="isAnonymous()"><a th:href="@{/login}">Bejelentkezés</a></li>
-            <li sec:authorize="isAnonymous()"><a th:href="@{/register}">Regisztráció</a></li>
-
         </ul>
         </nav>
     </div>
