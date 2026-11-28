@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/sutik";
+const API_URL = "http://rivendell.nje.hu:9443/dillsz/sutik";
 let editingSutiId = null;
 // GET - Hallgatók betöltése
 async function loadSutik() {
