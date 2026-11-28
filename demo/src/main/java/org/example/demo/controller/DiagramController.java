@@ -13,7 +13,7 @@ public class DiagramController {
     public DiagramController(SutiRepo sutiRepo) {
         this.sutiRepo = sutiRepo;
     }
-    @GetMapping("/diagram")
+    @GetMapping("dillsz/diagram")
     public String diagram(Model model) {
         Map<String, Long> tipusDarab = new TreeMap<>();
         for (Suti suti : sutiRepo.findAll()) {

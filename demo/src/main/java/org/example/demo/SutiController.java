@@ -15,20 +15,20 @@ class SutiController {
     SutiController(SutiRestRepository repo) { // Dependency injection kontrollerel
         this.repo = repo;
     }
-    @GetMapping("/sutik")
+    @GetMapping("dillsz/sutik")
     Iterable<SutiRest> olvasMind() {
         return repo.findAll();
     }
-    @GetMapping("/sutik/{id}")
+    @GetMapping("dillsz/sutik/{id}")
     SutiRest olvasEgy(@PathVariable Long id) {
         return repo.findById(id)
                 .orElseThrow(() -> new SutiRestNotFoundException(id)); // majd elkészítjük
     }
-    @PostMapping("/sutik")
+    @PostMapping("dillsz/sutik")
     SutiRest sutiRestFeltolt(@RequestBody SutiRest ujSutiRest) {
         return repo.save(ujSutiRest);
     }
-    @PutMapping("/sutik/{id}")
+    @PutMapping("dillsz/sutik/{id}")
     SutiRest sutiRestModosit(@RequestBody SutiRest adatSutiRest, @PathVariable Long id) {
         return repo.findById(id)
                 .map(a -> { // Lambda kifejezés
@@ -42,7 +42,7 @@ class SutiController {
                     return repo.save(adatSutiRest);
                 });
     }
-    @DeleteMapping("/sutik/{id}")
+    @DeleteMapping("dillsz/sutik/{id}")
     void torolSutiRest(@PathVariable Long id) {
         repo.deleteById(id);
     }

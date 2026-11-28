@@ -18,15 +18,15 @@ public class Controller2 {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
-    @GetMapping("/login")
+    @GetMapping("dillsz/login")
     public String loginPage() {
         return "login";
     }
-    @GetMapping("/register")
+    @GetMapping("dillsz/register")
     public String registerPage() {
         return "register";
     }
-    @PostMapping("/register")
+    @PostMapping("dillsz/register")
     public String register(@RequestParam String username, @RequestParam String password, Model
             model) {
         if (userRepository.findByUsername(username).isPresent()) {
@@ -41,6 +41,6 @@ public class Controller2 {
 // Sikeres regisztráció esetén átirányítjuk a login útvonalra registered paraméterrel.
 // A login.html-ben ez van:
 // <div th:if="${param.registered}" style="color: green;">Successful registration! You can log in.</div>
-        return "redirect:/login?registered";
+        return "redirect:dilssz/login?registered";
     }
 }

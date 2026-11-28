@@ -3,18 +3,18 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 @Controller
 public class Controller1 {
-    @GetMapping("/")
+    @GetMapping("dillsz/")
     public String home() {
         return "home";
     }
-    @GetMapping("/user")
+    @GetMapping("dillsz/user")
     public String userPage() {
         return "user";
     }
-    @GetMapping("/admin")
+    @GetMapping("dillsz/admin")
     public String adminPage() {
         return "admin";
     }
-    @GetMapping("/restful")
+    @GetMapping("dillsz/restful")
     public String restfulPage() {return "rest"; }
 }

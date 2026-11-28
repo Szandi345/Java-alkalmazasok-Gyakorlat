@@ -19,7 +19,7 @@ public class Vezerlo {
     @Autowired
     private TartalomRepo tartalomRepo;
 
-    @GetMapping({"/adatbazis", "/1"})
+    @GetMapping({"dillsz/adatbazis", "/1"})
     public String adatbazis(Model model) {
         var sutik = sutiRepo.findAll();
         var arak = arRepo.findAll();

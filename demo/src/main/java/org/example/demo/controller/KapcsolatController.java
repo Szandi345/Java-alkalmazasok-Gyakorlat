@@ -16,13 +16,13 @@ public class KapcsolatController {
         this.uzenetRepository = uzenetRepository;
     }
 
-    @GetMapping("/kapcsolat")
+    @GetMapping("dillsz/kapcsolat")
     public String kapcsolat(Model model) {
         model.addAttribute("uzenet", new Uzenet());
         return "kapcsolat";
     }
 
-    @PostMapping("/kapcsolat")
+    @PostMapping("dillsz/kapcsolat")
     public String uzenetKuldes(
             @Valid @ModelAttribute("uzenet") Uzenet uzenet,
             BindingResult result) {
@@ -31,10 +31,10 @@ public class KapcsolatController {
             return "kapcsolat";
         }
         uzenetRepository.save(uzenet);
-        return "redirect:/kapcsolat?siker=true";
+        return "redirect:dillsz/kapcsolat?siker=true";
     }
 
-    @GetMapping("/uzenetek")
+    @GetMapping("dillsz/uzenetek")
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public String uzenetek(Model model) {
         model.addAttribute(

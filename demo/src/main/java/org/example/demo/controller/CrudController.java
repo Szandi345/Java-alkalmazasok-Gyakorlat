@@ -16,7 +16,7 @@ public class CrudController {
     }
 
     // READ - Sütemények listázása
-    @GetMapping("/crud")
+    @GetMapping("dillsz/crud")
     public String crud(Model model) {
         model.addAttribute(
                 "sütik",
@@ -26,7 +26,7 @@ public class CrudController {
     }
 
     // CREATE - Új sütemény űrlap
-    @GetMapping("/uj")
+    @GetMapping("dillsz/uj")
     public String uj(Model model) {
         model.addAttribute("suti", new Suti());
         model.addAttribute("tipusok", tipusokLekerese());
@@ -34,7 +34,7 @@ public class CrudController {
     }
 
     // CREATE - Új sütemény mentése
-    @PostMapping("/uj")
+    @PostMapping("dillsz/uj")
     public String ujMentes(
             @ModelAttribute("suti") Suti suti,
             Model model) {
@@ -52,11 +52,11 @@ public class CrudController {
             return "new";
         }
         sutiRepo.save(suti);
-        return "redirect:/crud?siker=letrehozva";
+        return "redirect:dillsz/crud?siker=letrehozva";
     }
 
     // UPDATE - Szerkesztési űrlap
-    @GetMapping("/edit/{id}")
+    @GetMapping("dillsz/edit/{id}")
     public String szerkesztes(
             @PathVariable int id,
             Model model) {
@@ -74,7 +74,7 @@ public class CrudController {
     }
 
     // UPDATE - Módosítás mentése
-    @PostMapping("/edit")
+    @PostMapping("dillsz/edit")
     public String szerkesztesMentes(
             @ModelAttribute("suti") Suti adatok,
             Model model) {
@@ -103,11 +103,11 @@ public class CrudController {
         suti.setTipus(adatok.getTipus());
         suti.setDijazott(adatok.getDijazott());
         sutiRepo.save(suti);
-        return "redirect:/crud";
+        return "redirect:dillsz/crud";
     }
 
     // DELETE - Sütemény törlése
-    @PostMapping("/delete/{id}")
+    @PostMapping("dillsz/delete/{id}")
     public String torles(@PathVariable int id) {
         Suti suti = sutiRepo.findById(id)
                 .orElseThrow(() ->
@@ -125,10 +125,10 @@ public class CrudController {
                 suti.getTartalmak().spliterator(), false
         ).findAny().isPresent();
         if (vanAr || vanTartalom) {
-            return "redirect:/crud?torlesHiba=true";
+            return "redirect:dillsz/crud?torlesHiba=true";
         }
         sutiRepo.delete(suti);
-        return "redirect:/crud";
+        return "redirect:dillsz/crud";
     }
 
     //Segéd metodus
